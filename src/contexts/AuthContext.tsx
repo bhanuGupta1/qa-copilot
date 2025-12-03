@@ -60,3 +60,64 @@ export function AuthProvider({ children }: AuthProviderProps) {
       // Create user document in Firestore
       await userOperations.create(userCredential.user.uid, email, displayName);
     } catch (error: any) {
+      console.error('Sign up error:', error);
+      throw new Error(error.message || 'Failed to sign up');
+    }
+  };
+
+  // Sign in with Google
+  const signInWithGoogle = async () => {
+    try {
+      const provider = new GoogleAuthProvider();
+      const userCredential = await signInWithPopup(auth, provider);
+      
+      // Check if user document exists, if not create it
+      const existingUser = await userOperations.get(userCredential.user.uid);
+      if (!existingUser) {
+        await userOperations.create(
+          userCredential.user.uid,
+          userCredential.user.email || '',
+          userCredential.user.displayName || 'User'
+        );
+      }
+    } catch (error: any) {
+      console.error('Google sign in error:', error);
+      throw new Error(error.message || 'Failed to sign in with Google');
+    }
+  };
+
+  // Logout
+  const logout = async () => {
+    try {
+      await signOut(auth);
+    } catch (error: any) {
+      console.error('Logout error:', error);
+      throw new Error(error.message || 'Failed to logout');
+    }
+  };
+
+  // Listen to auth state changes
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (user) => {
+      setCurrentUser(user);
+      setLoading(false);
+    });
+
+    return unsubscribe;
+  }, []);
+
+  const value: AuthContextType = {
+    currentUser,
+    loading,
+    signIn,
+    signUp,
+    signInWithGoogle,
+    logout,
+  };
+
+  return (
+    <AuthContext.Provider value={value}>
+      {!loading && children}
+    </AuthContext.Provider>
+  );
+}
