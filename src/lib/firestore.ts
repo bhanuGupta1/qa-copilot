@@ -175,3 +175,91 @@ export const bugOperations = {
 
   async get(projectId: string, bugId: string): Promise<Bug | null> {
     const bugRef = doc(db, COLLECTIONS.PROJECTS, projectId, COLLECTIONS.BUGS, bugId);
+    const bugSnap = await getDoc(bugRef);
+    
+    if (!bugSnap.exists()) {
+      return null;
+    }
+    
+    return { id: bugSnap.id, ...bugSnap.data() } as Bug;
+  },
+
+  async list(projectId: string): Promise<Bug[]> {
+    const bugsRef = collection(db, COLLECTIONS.PROJECTS, projectId, COLLECTIONS.BUGS);
+    const q = query(bugsRef, orderBy('createdAt', 'desc'));
+    
+    const querySnapshot = await getDocs(q);
+    return querySnapshot.docs.map(doc => ({
+      id: doc.id,
+      ...doc.data(),
+    })) as Bug[];
+  },
+
+  async update(projectId: string, bugId: string, updates: Partial<Bug>): Promise<void> {
+    const bugRef = doc(db, COLLECTIONS.PROJECTS, projectId, COLLECTIONS.BUGS, bugId);
+    await updateDoc(bugRef, {
+      ...updates,
+      updatedAt: Timestamp.now(),
+    });
+  },
+
+  async delete(projectId: string, bugId: string): Promise<void> {
+    const bugRef = doc(db, COLLECTIONS.PROJECTS, projectId, COLLECTIONS.BUGS, bugId);
+    await deleteDoc(bugRef);
+  },
+
+  async deleteAll(projectId: string): Promise<void> {
+    const bugsRef = collection(db, COLLECTIONS.PROJECTS, projectId, COLLECTIONS.BUGS);
+    const querySnapshot = await getDocs(bugsRef);
+    
+    const deletePromises = querySnapshot.docs.map(doc => deleteDoc(doc.ref));
+    await Promise.all(deletePromises);
+  },
+};
+
+// Automation script operations
+export const automationScriptOperations = {
+  async create(projectId: string, script: Omit<AutomationScript, 'id' | 'createdAt'>): Promise<string> {
+    const scriptsRef = collection(db, COLLECTIONS.PROJECTS, projectId, COLLECTIONS.AUTOMATION_SCRIPTS);
+    const docRef = await addDoc(scriptsRef, {
+      ...script,
+      createdAt: Timestamp.now(),
+    });
+    return docRef.id;
+  },
+
+  async get(projectId: string, scriptId: string): Promise<AutomationScript | null> {
+    const scriptRef = doc(db, COLLECTIONS.PROJECTS, projectId, COLLECTIONS.AUTOMATION_SCRIPTS, scriptId);
+    const scriptSnap = await getDoc(scriptRef);
+    
+    if (!scriptSnap.exists()) {
+      return null;
+    }
+    
+    return { id: scriptSnap.id, ...scriptSnap.data() } as AutomationScript;
+  },
+
+  async list(projectId: string): Promise<AutomationScript[]> {
+    const scriptsRef = collection(db, COLLECTIONS.PROJECTS, projectId, COLLECTIONS.AUTOMATION_SCRIPTS);
+    const q = query(scriptsRef, orderBy('createdAt', 'desc'));
+    
+    const querySnapshot = await getDocs(q);
+    return querySnapshot.docs.map(doc => ({
+      id: doc.id,
+      ...doc.data(),
+    })) as AutomationScript[];
+  },
+
+  async delete(projectId: string, scriptId: string): Promise<void> {
+    const scriptRef = doc(db, COLLECTIONS.PROJECTS, projectId, COLLECTIONS.AUTOMATION_SCRIPTS, scriptId);
+    await deleteDoc(scriptRef);
+  },
+
+  async deleteAll(projectId: string): Promise<void> {
+    const scriptsRef = collection(db, COLLECTIONS.PROJECTS, projectId, COLLECTIONS.AUTOMATION_SCRIPTS);
+    const querySnapshot = await getDocs(scriptsRef);
+    
+    const deletePromises = querySnapshot.docs.map(doc => deleteDoc(doc.ref));
+    await Promise.all(deletePromises);
+  },
+};
