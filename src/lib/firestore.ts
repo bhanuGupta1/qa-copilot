@@ -86,3 +86,92 @@ export const projectOperations = {
     );
     
     const querySnapshot = await getDocs(q);
+    return querySnapshot.docs.map(doc => ({
+      id: doc.id,
+      ...doc.data(),
+    })) as Project[];
+  },
+
+  async update(projectId: string, updates: Partial<Project>): Promise<void> {
+    const projectRef = doc(db, COLLECTIONS.PROJECTS, projectId);
+    await updateDoc(projectRef, {
+      ...updates,
+      updatedAt: Timestamp.now(),
+    });
+  },
+
+  async delete(projectId: string): Promise<void> {
+    // Delete project
+    const projectRef = doc(db, COLLECTIONS.PROJECTS, projectId);
+    await deleteDoc(projectRef);
+    
+    // Delete subcollections (test cases, bugs, automation scripts)
+    await Promise.all([
+      testCaseOperations.deleteAll(projectId),
+      bugOperations.deleteAll(projectId),
+      automationScriptOperations.deleteAll(projectId),
+    ]);
+  },
+};
+
+// Test case operations
+export const testCaseOperations = {
+  async create(projectId: string, testCase: Omit<TestCase, 'id' | 'createdAt'>): Promise<string> {
+    const testCasesRef = collection(db, COLLECTIONS.PROJECTS, projectId, COLLECTIONS.TEST_CASES);
+    const docRef = await addDoc(testCasesRef, {
+      ...testCase,
+      createdAt: Timestamp.now(),
+    });
+    return docRef.id;
+  },
+
+  async get(projectId: string, testCaseId: string): Promise<TestCase | null> {
+    const testCaseRef = doc(db, COLLECTIONS.PROJECTS, projectId, COLLECTIONS.TEST_CASES, testCaseId);
+    const testCaseSnap = await getDoc(testCaseRef);
+    
+    if (!testCaseSnap.exists()) {
+      return null;
+    }
+    
+    return { id: testCaseSnap.id, ...testCaseSnap.data() } as TestCase;
+  },
+
+  async list(projectId: string): Promise<TestCase[]> {
+    const testCasesRef = collection(db, COLLECTIONS.PROJECTS, projectId, COLLECTIONS.TEST_CASES);
+    const q = query(testCasesRef, orderBy('createdAt', 'desc'));
+    
+    const querySnapshot = await getDocs(q);
+    return querySnapshot.docs.map(doc => ({
+      id: doc.id,
+      ...doc.data(),
+    })) as TestCase[];
+  },
+
+  async delete(projectId: string, testCaseId: string): Promise<void> {
+    const testCaseRef = doc(db, COLLECTIONS.PROJECTS, projectId, COLLECTIONS.TEST_CASES, testCaseId);
+    await deleteDoc(testCaseRef);
+  },
+
+  async deleteAll(projectId: string): Promise<void> {
+    const testCasesRef = collection(db, COLLECTIONS.PROJECTS, projectId, COLLECTIONS.TEST_CASES);
+    const querySnapshot = await getDocs(testCasesRef);
+    
+    const deletePromises = querySnapshot.docs.map(doc => deleteDoc(doc.ref));
+    await Promise.all(deletePromises);
+  },
+};
+
+// Bug operations
+export const bugOperations = {
+  async create(projectId: string, bug: Omit<Bug, 'id' | 'createdAt' | 'updatedAt'>): Promise<string> {
+    const bugsRef = collection(db, COLLECTIONS.PROJECTS, projectId, COLLECTIONS.BUGS);
+    const docRef = await addDoc(bugsRef, {
+      ...bug,
+      createdAt: Timestamp.now(),
+      updatedAt: Timestamp.now(),
+    });
+    return docRef.id;
+  },
+
+  async get(projectId: string, bugId: string): Promise<Bug | null> {
+    const bugRef = doc(db, COLLECTIONS.PROJECTS, projectId, COLLECTIONS.BUGS, bugId);
