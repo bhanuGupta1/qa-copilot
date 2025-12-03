@@ -59,3 +59,64 @@ export interface Bug {
 // Automation Script types
 export type AutomationFramework = 'playwright';
 
+export interface AutomationScript {
+  id: string;
+  name: string;
+  framework: AutomationFramework;
+  code: string;
+  createdAt: Timestamp;
+  createdBy: string;
+}
+
+// API Request/Response types
+export interface GenerateTestCasesRequest {
+  projectId: string;
+  requirements: string;
+  url?: string;
+  module?: string;
+  userId: string;
+}
+
+export interface GenerateTestCasesResponse {
+  testCases: TestCase[];
+}
+
+export interface GenerateBugRequest {
+  projectId: string;
+  rawDescription: string;
+  severityHint?: string;
+  environment?: string;
+  userId: string;
+}
+
+export interface GenerateBugResponse {
+  bug: Bug;
+}
+
+export interface GenerateAutomationRequest {
+  projectId: string;
+  testCaseIds: string[];
+  framework: AutomationFramework;
+}
+
+export interface GenerateAutomationResponse {
+  code: string;
+  scriptId?: string;
+}
+
+// Dashboard types
+export interface DashboardStats {
+  totalProjects: number;
+  totalTestCases: number;
+  totalBugs: number;
+  bugsBySeverity: {
+    Critical: number;
+    High: number;
+    Medium: number;
+    Low: number;
+  };
+  testCasesByProject: Array<{
+    projectName: string;
+    count: number;
+  }>;
+}
