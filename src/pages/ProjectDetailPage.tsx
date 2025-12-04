@@ -68,3 +68,72 @@ export function ProjectDetailPage() {
       <div className="space-y-6">
         {/* Header */}
         <div>
+          <Button
+            variant="ghost"
+            onClick={() => navigate('/app/projects')}
+            className="mb-4"
+          >
+            <ArrowLeft className="w-4 h-4 mr-2" />
+            Back to Projects
+          </Button>
+          <h1 className="text-3xl font-bold text-gray-900">{project.name}</h1>
+          {project.description && (
+            <p className="text-gray-600 mt-2">{project.description}</p>
+          )}
+        </div>
+
+        {/* Tabs */}
+        <div className="border-b border-gray-200">
+          <nav className="-mb-px flex space-x-8">
+            {tabs.map((tab) => {
+              const Icon = tab.icon;
+              return (
+                <button
+                  key={tab.id}
+                  onClick={() => setActiveTab(tab.id)}
+                  className={clsx(
+                    'flex items-center py-4 px-1 border-b-2 font-medium text-sm transition-colors',
+                    activeTab === tab.id
+                      ? 'border-primary-600 text-primary-600'
+                      : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+                  )}
+                >
+                  <Icon className="w-5 h-5 mr-2" />
+                  {tab.label}
+                </button>
+              );
+            })}
+          </nav>
+        </div>
+
+        {/* Tab Content */}
+        <div>
+          {activeTab === 'test-cases' && (
+            <Card>
+              <div className="text-center py-12">
+                <FileText className="w-12 h-12 text-gray-400 mx-auto mb-4" />
+                <p className="text-gray-600">Test Cases tab - Coming soon</p>
+              </div>
+            </Card>
+          )}
+          {activeTab === 'bugs' && (
+            <Card>
+              <div className="text-center py-12">
+                <Bug className="w-12 h-12 text-gray-400 mx-auto mb-4" />
+                <p className="text-gray-600">Bug Reports tab - Coming soon</p>
+              </div>
+            </Card>
+          )}
+          {activeTab === 'automation' && (
+            <Card>
+              <div className="text-center py-12">
+                <Code className="w-12 h-12 text-gray-400 mx-auto mb-4" />
+                <p className="text-gray-600">Automation tab - Coming soon</p>
+              </div>
+            </Card>
+          )}
+        </div>
+      </div>
+    </AppShell>
+  );
+}
