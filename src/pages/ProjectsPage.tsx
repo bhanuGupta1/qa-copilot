@@ -105,16 +105,81 @@ export function ProjectsPage() {
             New Project
           </Button>
         </div>
-        
-        <Card>
-          <CardContent className="text-center py-12">
-            <p className="text-gray-600 mb-4">No projects yet</p>
-            <p className="text-sm text-gray-500">
-              Create your first project to get started
-            </p>
-          </CardContent>
-        </Card>
+
+        {projects.length === 0 ? (
+          <Card>
+            <CardContent className="text-center py-12">
+              <p className="text-gray-600 mb-4">No projects yet</p>
+              <p className="text-sm text-gray-500 mb-6">
+                Create your first project to get started
+              </p>
+              <Button onClick={openCreateModal}>
+                <Plus className="w-4 h-4 mr-2" />
+                Create Project
+              </Button>
+            </CardContent>
+          </Card>
+        ) : (
+          <Card>
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Name</TableHead>
+                  <TableHead>Description</TableHead>
+                  <TableHead>Test Cases</TableHead>
+                  <TableHead>Bugs</TableHead>
+                  <TableHead>Last Updated</TableHead>
+                  <TableHead>Actions</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {projects.map((project) => (
+                  <TableRow
+                    key={project.id}
+                    onClick={() => navigate(`/app/projects/${project.id}`)}
+                    className="cursor-pointer"
+                  >
+                    <TableCell className="font-medium">{project.name}</TableCell>
+                    <TableCell className="text-gray-600">
+                      {project.description || 'No description'}
+                    </TableCell>
+                    <TableCell>{projectStats[project.id]?.testCaseCount || 0}</TableCell>
+                    <TableCell>{projectStats[project.id]?.bugCount || 0}</TableCell>
+                    <TableCell>{formatDate(project.updatedAt)}</TableCell>
+                    <TableCell>
+                      <div className="flex space-x-2" onClick={(e) => e.stopPropagation()}>
+                        <button
+                          onClick={() => openEditModal(project)}
+                          className="text-primary-600 hover:text-primary-700"
+                          title="Edit"
+                        >
+                          <Edit className="w-4 h-4" />
+                        </button>
+                        <button
+                          onClick={() => handleDeleteProject(project.id)}
+                          className="text-red-600 hover:text-red-700"
+                          disabled={deletingId === project.id}
+                          title="Delete"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      </div>
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </Card>
+        )}
       </div>
+
+      <ProjectModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        onSubmit={modalMode === 'create' ? handleCreateProject : handleEditProject}
+        project={selectedProject}
+        mode={modalMode}
+      />
     </AppShell>
   );
 }
