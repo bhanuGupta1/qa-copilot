@@ -165,3 +165,86 @@ export function TestCasesTab({ projectId }: TestCasesTabProps) {
                     <TableHead>Title</TableHead>
                     <TableHead>Type</TableHead>
                     <TableHead>Priority</TableHead>
+                    <TableHead>Module</TableHead>
+                    <TableHead>Actions</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {testCases.map((testCase) => (
+                    <React.Fragment key={testCase.id}>
+                      <TableRow>
+                        <TableCell>
+                          <button
+                            onClick={() => toggleRow(testCase.id)}
+                            className="text-gray-500 hover:text-gray-700"
+                          >
+                            {expandedRows.has(testCase.id) ? (
+                              <ChevronDown className="w-4 h-4" />
+                            ) : (
+                              <ChevronRight className="w-4 h-4" />
+                            )}
+                          </button>
+                        </TableCell>
+                        <TableCell className="font-medium">{testCase.title}</TableCell>
+                        <TableCell>
+                          <span className={`px-2 py-1 rounded text-xs font-medium ${getTypeColor(testCase.type)}`}>
+                            {testCase.type}
+                          </span>
+                        </TableCell>
+                        <TableCell>
+                          <span className={`px-2 py-1 rounded text-xs font-medium ${getPriorityColor(testCase.priority)}`}>
+                            {testCase.priority}
+                          </span>
+                        </TableCell>
+                        <TableCell>{testCase.module}</TableCell>
+                        <TableCell>
+                          <button
+                            onClick={() => handleDelete(testCase.id)}
+                            className="text-red-600 hover:text-red-700"
+                            title="Delete"
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </button>
+                        </TableCell>
+                      </TableRow>
+                      {expandedRows.has(testCase.id) && (
+                        <TableRow>
+                          <TableCell colSpan={6} className="bg-gray-50">
+                            <div className="p-4 space-y-4">
+                              <div>
+                                <h4 className="font-semibold text-sm text-gray-700 mb-2">Steps:</h4>
+                                <ol className="list-decimal list-inside space-y-1">
+                                  {testCase.steps.map((step, idx) => (
+                                    <li key={idx} className="text-sm text-gray-600">{step}</li>
+                                  ))}
+                                </ol>
+                              </div>
+                              <div>
+                                <h4 className="font-semibold text-sm text-gray-700 mb-2">Expected Result:</h4>
+                                <p className="text-sm text-gray-600">{testCase.expectedResult}</p>
+                              </div>
+                              {testCase.testData.length > 0 && (
+                                <div>
+                                  <h4 className="font-semibold text-sm text-gray-700 mb-2">Test Data:</h4>
+                                  <ul className="list-disc list-inside space-y-1">
+                                    {testCase.testData.map((data, idx) => (
+                                      <li key={idx} className="text-sm text-gray-600">{data}</li>
+                                    ))}
+                                  </ul>
+                                </div>
+                              )}
+                            </div>
+                          </TableCell>
+                        </TableRow>
+                      )}
+                    </React.Fragment>
+                  ))}
+                </TableBody>
+              </Table>
+            </div>
+          )}
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
