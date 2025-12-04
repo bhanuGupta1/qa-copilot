@@ -62,4 +62,67 @@ npm run dev
 - `npm run lint` - Run ESLint
 - `npm test` - Run tests
 - `npm run test:ui` - Run tests with UI
-AI-powered QA testing tool - Generate test cases, bug reports, and automation scripts
+
+## Project Structure
+
+```
+qa-copilot/
+├── src/
+│   ├── components/      # Reusable UI components
+│   │   ├── layout/      # Layout components (Sidebar, TopBar, AppShell)
+│   │   ├── projects/    # Project-related components
+│   │   ├── testcases/   # Test case components
+│   │   └── ui/          # Base UI components (Button, Input, etc.)
+│   ├── contexts/        # React contexts (Auth)
+│   ├── hooks/           # Custom React hooks
+│   ├── lib/             # Utilities and services
+│   │   ├── firebase.ts  # Firebase configuration
+│   │   ├── firestore.ts # Firestore operations
+│   │   ├── openai.ts    # OpenAI configuration
+│   │   └── openaiService.ts # AI generation functions
+│   ├── pages/           # Page components
+│   ├── styles/          # Global styles
+│   ├── types/           # TypeScript type definitions
+│   └── App.tsx          # Main app component
+├── .kiro/               # Kiro IDE specs (requirements, design, tasks)
+└── public/              # Static assets
+```
+
+## Features in Detail
+
+### Test Case Generation
+- Paste requirements or user stories
+- Optionally provide URL and module name
+- AI generates structured test cases with:
+  - Title, type, priority
+  - Step-by-step instructions
+  - Expected results
+  - Test data
+
+### Bug Report Generation
+- Describe bugs in plain language
+- AI creates professional bug reports with:
+  - Clear title and description
+  - Steps to reproduce
+  - Expected vs actual results
+  - Severity classification
+  - Environment details
+
+### Automation Scripts
+- Select test cases to automate
+- Generate Playwright TypeScript code
+- Copy to clipboard for immediate use
+
+## Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+## License
+
+ISC License - see LICENSE file for details
+
+## Acknowledgments
+
+- Built with [Kiro IDE](https://kiro.ai)
+- Powered by [OpenAI](https://openai.com)
+- Infrastructure by [Firebase](https://firebase.google.com)
