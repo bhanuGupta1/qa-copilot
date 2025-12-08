@@ -175,3 +175,92 @@ export function AutomationTab({ projectId }: AutomationTabProps) {
         </Card>
       )}
 
+      {/* Generated Code */}
+      {generatedCode && (
+        <Card>
+          <CardHeader>
+            <div className="flex items-center justify-between">
+              <CardTitle>Generated Playwright Script</CardTitle>
+              <Button
+                variant="secondary"
+                size="sm"
+                onClick={handleCopyToClipboard}
+                disabled={copied}
+              >
+                {copied ? (
+                  <>
+                    <Check className="w-4 h-4 mr-2" />
+                    Copied!
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-4 h-4 mr-2" />
+                    Copy to Clipboard
+                  </>
+                )}
+              </Button>
+            </div>
+          </CardHeader>
+          <CardContent>
+            <div className="relative">
+              <pre className="bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto">
+                <code>{generatedCode}</code>
+              </pre>
+            </div>
+          </CardContent>
+        </Card>
+      )}
+
+      {/* Saved Scripts */}
+      {scripts.length > 0 && (
+        <Card>
+          <CardHeader>
+            <CardTitle>Saved Scripts ({scripts.length})</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-3">
+              {scripts.map((script) => (
+                <div
+                  key={script.id}
+                  className="flex items-center justify-between p-4 border border-gray-200 rounded-lg"
+                >
+                  <div className="flex items-center">
+                    <Code className="w-5 h-5 text-gray-400 mr-3" />
+                    <div>
+                      <p className="font-medium text-gray-900">{script.name}</p>
+                      <p className="text-sm text-gray-500">
+                        {script.framework} •{' '}
+                        {script.createdAt?.toDate
+                          ? script.createdAt.toDate().toLocaleDateString()
+                          : 'N/A'}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Button
+                      variant="secondary"
+                      size="sm"
+                      onClick={() => {
+                        setGeneratedCode(script.code);
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                      }}
+                    >
+                      View
+                    </Button>
+                    <button
+                      onClick={() => handleDeleteScript(script.id)}
+                      className="text-red-600 hover:text-red-700 p-2"
+                      title="Delete"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+      )}
+    </div>
+  );
+}
