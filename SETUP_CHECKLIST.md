@@ -77,3 +77,81 @@ Use this checklist to ensure everything is configured correctly.
   - [ ] VITE_GEMINI_API_KEY
 - [ ] Saved `.env.local` file
 - [ ] Verified no extra spaces or quotes
+
+### Start Development Server
+- [ ] Ran `npm run dev`
+- [ ] Server started without errors
+- [ ] Opened http://localhost:3000 (or 3001)
+- [ ] Landing page loads with gradient background
+
+## 🧪 Testing
+
+### Landing Page
+- [ ] Gradient background visible (blue → purple → pink)
+- [ ] "QA Copilot" logo in navigation
+- [ ] "Sign In" button in top right
+- [ ] "AI-Powered QA Testing Tool" heading visible
+- [ ] "Start Free" button visible
+- [ ] Three feature cards visible
+- [ ] "How It Works" section visible
+- [ ] Footer visible
+
+### Authentication
+- [ ] Clicked "Start Free" or "Sign In"
+- [ ] Redirected to /auth page
+- [ ] Email/password form visible
+- [ ] "Sign in with Google" button visible
+- [ ] Created account with email/password
+- [ ] Successfully logged in
+- [ ] Redirected to /app/dashboard
+
+### Dashboard
+- [ ] Dashboard page loads
+- [ ] Sidebar visible with navigation
+- [ ] Top bar with user info
+- [ ] Stats cards visible (0 projects, 0 test cases, 0 bugs)
+- [ ] Empty state message visible
+- [ ] "Create Your First Project" button visible
+
+### Create Project
+- [ ] Clicked "Create Your First Project" or "Projects" in sidebar
+- [ ] Clicked "New Project" button
+- [ ] Modal opened
+- [ ] Filled in project name
+- [ ] Filled in description
+- [ ] Clicked "Create"
+- [ ] Project created successfully
+- [ ] Toast notification appeared
+- [ ] Redirected to project detail page
+
+### Test Case Generation
+- [ ] On project detail page
+- [ ] "Test Cases" tab active
+- [ ] Input form visible
+- [ ] Entered requirements (e.g., "Login page with email and password")
+- [ ] Clicked "Generate Test Cases"
+- [ ] Loading state appeared
+- [ ] Test cases generated (5-10 seconds)
+- [ ] Test cases displayed in table
+- [ ] Can expand test case to see details
+- [ ] Steps, expected result, test data visible
+
+### Bug Report Generation
+- [ ] Clicked "Bugs" tab
+- [ ] Input form visible
+- [ ] Entered bug description (e.g., "Login button doesn't work on mobile")
+- [ ] Selected severity (optional)
+- [ ] Selected environment (optional)
+- [ ] Clicked "Generate Bug Report"
+- [ ] Loading state appeared
+- [ ] Bug report generated
+- [ ] Bug displayed in table with severity badge
+- [ ] Clicked bug to view details
+- [ ] Bug detail page shows all information
+- [ ] Can update status
+
+### Automation Script Generation
+- [ ] Clicked "Automation" tab
+- [ ] Test cases list visible with checkboxes
+- [ ] Selected one or more test cases
+- [ ] Clicked "Generate Playwright Script"
