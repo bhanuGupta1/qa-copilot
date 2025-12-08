@@ -87,3 +87,91 @@ export function AutomationTab({ projectId }: AutomationTabProps) {
     return (
       <Card>
         <CardContent className="text-center py-12">
+          <p className="text-red-600 mb-4">Error: {error}</p>
+        </CardContent>
+      </Card>
+    );
+  }
+
+  return (
+    <div className="space-y-6">
+      {/* Test Case Selection */}
+      <Card>
+        <CardHeader>
+          <div className="flex items-center justify-between">
+            <CardTitle>Select Test Cases</CardTitle>
+            <Button variant="secondary" size="sm" onClick={handleSelectAll}>
+              {selectedTestCases.size === testCases.length ? 'Deselect All' : 'Select All'}
+            </Button>
+          </div>
+        </CardHeader>
+        <CardContent>
+          {testCases.length === 0 ? (
+            <div className="text-center py-8">
+              <p className="text-gray-600">No test cases available</p>
+              <p className="text-sm text-gray-500 mt-2">
+                Create test cases first to generate automation scripts
+              </p>
+            </div>
+          ) : (
+            <div className="space-y-2 max-h-96 overflow-y-auto">
+              {testCases.map((testCase) => (
+                <label
+                  key={testCase.id}
+                  className="flex items-start p-3 border border-gray-200 rounded-lg hover:bg-gray-50 cursor-pointer"
+                >
+                  <input
+                    type="checkbox"
+                    checked={selectedTestCases.has(testCase.id)}
+                    onChange={() => handleToggleTestCase(testCase.id)}
+                    className="mt-1 mr-3"
+                  />
+                  <div className="flex-1">
+                    <p className="font-medium text-gray-900">{testCase.title}</p>
+                    <p className="text-sm text-gray-500 mt-1">
+                      {testCase.type} • {testCase.priority} • {testCase.module}
+                    </p>
+                  </div>
+                </label>
+              ))}
+            </div>
+          )}
+        </CardContent>
+      </Card>
+
+      {/* Generate Actions */}
+      {testCases.length > 0 && (
+        <Card>
+          <CardContent className="pt-6">
+            {generateError && (
+              <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded-lg">
+                <p className="text-sm text-red-600">{generateError}</p>
+              </div>
+            )}
+
+            <div className="flex flex-wrap gap-3">
+              <Button
+                onClick={() => handleGenerate(false)}
+                loading={generating}
+                disabled={selectedTestCases.size === 0}
+              >
+                <Sparkles className="w-4 h-4 mr-2" />
+                Generate Script
+              </Button>
+              <Button
+                variant="secondary"
+                onClick={() => handleGenerate(true)}
+                loading={generating}
+                disabled={selectedTestCases.size === 0}
+              >
+                <Save className="w-4 h-4 mr-2" />
+                Generate & Save
+              </Button>
+            </div>
+            <p className="text-sm text-gray-500 mt-2">
+              Selected: {selectedTestCases.size} test case{selectedTestCases.size !== 1 ? 's' : ''}
+            </p>
+          </CardContent>
+        </Card>
+      )}
+
