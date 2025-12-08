@@ -222,8 +222,18 @@ export function LandingPage() {
       </div>
 
       {/* Footer */}
-      <footer className="container mx-auto px-4 py-8 text-center text-gray-600">
-        <p>&copy; 2024 QA Copilot. All rights reserved.</p>
+      <footer className="bg-gray-900 py-12">
+        <div className="container mx-auto px-4">
+          <div className="flex flex-col md:flex-row justify-between items-center">
+            <div className="flex items-center space-x-2 mb-4 md:mb-0">
+              <Bug className="w-8 h-8 text-white" />
+              <span className="text-2xl font-bold text-white">QA Copilot</span>
+            </div>
+            <div className="text-gray-400">
+              &copy; 2024 QA Copilot. All rights reserved.
+            </div>
+          </div>
+        </div>
       </footer>
     </div>
   );
