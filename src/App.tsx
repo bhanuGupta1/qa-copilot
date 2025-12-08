@@ -7,6 +7,7 @@ import { AuthPage } from './pages/AuthPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { ProjectsPage } from './pages/ProjectsPage';
 import { ProjectDetailPage } from './pages/ProjectDetailPage';
+import { BugDetailPage } from './pages/BugDetailPage';
 import { SettingsPage } from './pages/SettingsPage';
 
 function App() {
@@ -37,6 +38,14 @@ function App() {
             element={
               <ProtectedRoute>
                 <ProjectDetailPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/app/projects/:projectId/bugs/:bugId"
+            element={
+              <ProtectedRoute>
+                <BugDetailPage />
               </ProtectedRoute>
             }
           />
