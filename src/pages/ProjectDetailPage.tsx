@@ -6,6 +6,7 @@ import { Loading } from '@/components/ui/Loading';
 import { Button } from '@/components/ui/Button';
 import { TestCasesTab } from '@/components/testcases/TestCasesTab';
 import { BugsTab } from '@/components/bugs/BugsTab';
+import { AutomationTab } from '@/components/automation/AutomationTab';
 import { projectOperations } from '@/lib/firestore';
 import { ArrowLeft, FileText, Bug, Code } from 'lucide-react';
 import type { Project } from '@/types';
@@ -112,14 +113,7 @@ export function ProjectDetailPage() {
         <div>
           {activeTab === 'test-cases' && <TestCasesTab projectId={projectId!} />}
           {activeTab === 'bugs' && <BugsTab projectId={projectId!} />}
-          {activeTab === 'automation' && (
-            <Card>
-              <div className="text-center py-12">
-                <Code className="w-12 h-12 text-gray-400 mx-auto mb-4" />
-                <p className="text-gray-600">Automation tab - Coming soon</p>
-              </div>
-            </Card>
-          )}
+          {activeTab === 'automation' && <AutomationTab projectId={projectId!} />}
         </div>
       </div>
     </AppShell>
