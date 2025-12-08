@@ -84,3 +84,89 @@ export function BugsTab({ projectId }: BugsTabProps) {
       case 'Closed':
         return 'text-gray-700 bg-gray-100';
       default:
+        return 'text-gray-700 bg-gray-100';
+    }
+  };
+
+  const formatDate = (timestamp: any) => {
+    if (!timestamp) return 'N/A';
+    const date = timestamp.toDate ? timestamp.toDate() : new Date(timestamp);
+    return date.toLocaleDateString();
+  };
+
+  const severityOptions = [
+    { value: '', label: 'Auto-detect' },
+    { value: 'Critical', label: 'Critical' },
+    { value: 'High', label: 'High' },
+    { value: 'Medium', label: 'Medium' },
+    { value: 'Low', label: 'Low' },
+  ];
+
+  const environmentOptions = [
+    { value: '', label: 'Not specified' },
+    { value: 'Production', label: 'Production' },
+    { value: 'Staging', label: 'Staging' },
+    { value: 'Development', label: 'Development' },
+    { value: 'Web', label: 'Web' },
+    { value: 'Mobile', label: 'Mobile' },
+    { value: 'Desktop', label: 'Desktop' },
+  ];
+
+  return (
+    <div className="space-y-6">
+      {/* Generation Form */}
+      <Card>
+        <CardHeader>
+          <CardTitle>Generate Bug Report</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-4">
+            {generateError && (
+              <div className="p-3 bg-red-50 border border-red-200 rounded-lg">
+                <p className="text-sm text-red-600">{generateError}</p>
+              </div>
+            )}
+
+            <Textarea
+              label="Bug Description"
+              value={rawDescription}
+              onChange={(e) => setRawDescription(e.target.value)}
+              placeholder="Describe the bug in your own words... e.g., 'Login button doesn't work when I click it'"
+              rows={6}
+              required
+            />
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <Select
+                label="Severity Hint (Optional)"
+                value={severityHint}
+                onChange={(e) => setSeverityHint(e.target.value)}
+                options={severityOptions}
+              />
+
+              <Select
+                label="Environment (Optional)"
+                value={environment}
+                onChange={(e) => setEnvironment(e.target.value)}
+                options={environmentOptions}
+              />
+            </div>
+
+            <Button
+              onClick={handleGenerate}
+              loading={generating}
+              disabled={!rawDescription.trim()}
+              className="w-full md:w-auto"
+            >
+              <Sparkles className="w-4 h-4 mr-2" />
+              Generate Bug Report
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Bugs List */}
+      <Card>
+        <CardHeader>
+          <CardTitle>Bug Reports ({bugs.length})</CardTitle>
+        </CardHeader>
