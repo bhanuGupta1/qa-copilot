@@ -1,6 +1,6 @@
 {
   "name": "qa-copilot",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "AI-powered QA testing tool using FREE Google Gemini - Generate test cases, bug reports, and automation scripts",
   "main": "index.js",
   "directories": {
