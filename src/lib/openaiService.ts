@@ -1,4 +1,4 @@
-import openai, { MODELS, SYSTEM_PROMPTS } from './openai';
+import { genAI, MODELS, SYSTEM_PROMPTS, isConfigured } from './gemini';
 import type { TestCase, Bug, TestCaseType, TestCasePriority, BugSeverity } from '@/types';
 
 // Input types for OpenAI functions
@@ -42,34 +42,43 @@ interface OpenAIBug {
 }
 
 /**
- * Generate test cases from requirements using GPT-4.1
+ * Generate test cases from requirements using Gemini
  */
 export async function generateTestCases(input: TestCaseInput): Promise<Omit<TestCase, 'id' | 'createdAt' | 'createdBy'>[]> {
+  if (!isConfigured) {
+    throw new Error('Gemini API key not configured. Please add VITE_GEMINI_API_KEY to your .env.local file.');
+  }
+
   try {
+    const model = genAI.getGenerativeModel({ model: MODELS.GEMINI_FLASH });
+    
     const userPrompt = `Requirements: ${input.requirements}${
       input.url ? `\nURL: ${input.url}` : ''
     }${input.module ? `\nModule: ${input.module}` : ''}`;
 
-    const response = await openai.chat.completions.create({
-      model: MODELS.GPT_4_1,
-      messages: [
-        { role: 'system', content: SYSTEM_PROMPTS.TEST_CASE_GENERATOR },
-        { role: 'user', content: userPrompt },
-      ],
-      temperature: 0.7,
-      max_tokens: 2000,
-    });
-
-    const content = response.choices[0]?.message?.content;
+    const prompt = `${SYSTEM_PROMPTS.TEST_CASE_GENERATOR}\n\n${userPrompt}`;
+    
+    const result = await model.generateContent(prompt);
+    const response = await result.response;
+    const content = response.text();
+    
     if (!content) {
-      throw new Error('No response from OpenAI');
+      throw new Error('No response from Gemini');
+    }
+
+    // Clean up response (remove markdown code blocks if present)
+    let cleanContent = content.trim();
+    if (cleanContent.startsWith('```json')) {
+      cleanContent = cleanContent.replace(/```json\n?/g, '').replace(/```\n?/g, '');
+    } else if (cleanContent.startsWith('```')) {
+      cleanContent = cleanContent.replace(/```\n?/g, '');
     }
 
     // Parse JSON response
-    const parsed = JSON.parse(content);
+    const parsed = JSON.parse(cleanContent);
     
     if (!parsed.testCases || !Array.isArray(parsed.testCases)) {
-      throw new Error('Invalid response format from OpenAI');
+      throw new Error('Invalid response format from Gemini');
     }
 
     return parsed.testCases.map((tc: OpenAITestCase) => ({
@@ -83,36 +92,48 @@ export async function generateTestCases(input: TestCaseInput): Promise<Omit<Test
     }));
   } catch (error) {
     console.error('Error generating test cases:', error);
+    if (error instanceof Error) {
+      throw new Error(`Failed to generate test cases: ${error.message}`);
+    }
     throw new Error('Failed to generate test cases. Please try again.');
   }
 }
 
 /**
- * Generate bug report from raw description using GPT-4.1
+ * Generate bug report from raw description using Gemini
  */
 export async function generateBugReport(input: BugInput): Promise<Omit<Bug, 'id' | 'createdAt' | 'createdBy' | 'updatedAt' | 'status'>> {
+  if (!isConfigured) {
+    throw new Error('Gemini API key not configured. Please add VITE_GEMINI_API_KEY to your .env.local file.');
+  }
+
   try {
+    const model = genAI.getGenerativeModel({ model: MODELS.GEMINI_FLASH });
+    
     const userPrompt = `Raw bug description: ${input.rawDescription}${
       input.severityHint ? `\nSeverity hint: ${input.severityHint}` : ''
     }${input.environment ? `\nEnvironment: ${input.environment}` : ''}`;
 
-    const response = await openai.chat.completions.create({
-      model: MODELS.GPT_4_1,
-      messages: [
-        { role: 'system', content: SYSTEM_PROMPTS.BUG_REPORT_GENERATOR },
-        { role: 'user', content: userPrompt },
-      ],
-      temperature: 0.7,
-      max_tokens: 1500,
-    });
-
-    const content = response.choices[0]?.message?.content;
+    const prompt = `${SYSTEM_PROMPTS.BUG_REPORT_GENERATOR}\n\n${userPrompt}`;
+    
+    const result = await model.generateContent(prompt);
+    const response = await result.response;
+    const content = response.text();
+    
     if (!content) {
-      throw new Error('No response from OpenAI');
+      throw new Error('No response from Gemini');
+    }
+
+    // Clean up response
+    let cleanContent = content.trim();
+    if (cleanContent.startsWith('```json')) {
+      cleanContent = cleanContent.replace(/```json\n?/g, '').replace(/```\n?/g, '');
+    } else if (cleanContent.startsWith('```')) {
+      cleanContent = cleanContent.replace(/```\n?/g, '');
     }
 
     // Parse JSON response
-    const parsed: OpenAIBug = JSON.parse(content);
+    const parsed: OpenAIBug = JSON.parse(cleanContent);
 
     return {
       title: parsed.title,
@@ -126,15 +147,24 @@ export async function generateBugReport(input: BugInput): Promise<Omit<Bug, 'id'
     };
   } catch (error) {
     console.error('Error generating bug report:', error);
+    if (error instanceof Error) {
+      throw new Error(`Failed to generate bug report: ${error.message}`);
+    }
     throw new Error('Failed to generate bug report. Please try again.');
   }
 }
 
 /**
- * Generate Playwright automation script from test cases using GPT-4.1
+ * Generate Playwright automation script from test cases using Gemini
  */
 export async function generateAutomationScript(input: AutomationInput): Promise<string> {
+  if (!isConfigured) {
+    throw new Error('Gemini API key not configured. Please add VITE_GEMINI_API_KEY to your .env.local file.');
+  }
+
   try {
+    const model = genAI.getGenerativeModel({ model: MODELS.GEMINI_PRO });
+    
     const testCasesJson = JSON.stringify(
       input.testCases.map(tc => ({
         title: tc.title,
