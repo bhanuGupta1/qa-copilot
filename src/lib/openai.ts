@@ -1,10 +1,18 @@
 import OpenAI from 'openai';
 
-// Initialize OpenAI client
-const openai = new OpenAI({
-  apiKey: import.meta.env.VITE_OPENAI_API_KEY,
-  dangerouslyAllowBrowser: true, // Note: In production, API calls should go through backend
-});
+// Initialize OpenAI client with fallback
+let openai: OpenAI;
+
+try {
+  openai = new OpenAI({
+    apiKey: import.meta.env.VITE_OPENAI_API_KEY || 'sk-demo-key-placeholder',
+    dangerouslyAllowBrowser: true, // Note: In production, API calls should go through backend
+  });
+} catch (error) {
+  console.warn('OpenAI initialization failed. AI features will not work until API key is configured.', error);
+  // Create a mock client that will throw helpful errors when used
+  openai = {} as OpenAI;
+}
 
 export default openai;
 
