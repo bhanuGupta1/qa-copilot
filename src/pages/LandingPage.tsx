@@ -152,35 +152,72 @@ export function LandingPage() {
         </div>
       </div>
 
-      {/* Testimonials Placeholder */}
-      <div className="container mx-auto px-4 py-16">
-        <h2 className="text-3xl md:text-4xl font-bold text-center text-gray-900 mb-12">
-          Trusted by QA teams
-        </h2>
-        <div className="bg-white rounded-lg shadow-md p-8 max-w-2xl mx-auto text-center">
-          <p className="text-gray-600 italic">
-            Testimonials coming soon...
-          </p>
+      {/* How It Works */}
+      <div className="bg-gradient-to-br from-gray-50 to-gray-100 py-20">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+              How It Works
+            </h2>
+            <p className="text-xl text-gray-600">
+              Get started in 3 simple steps
+            </p>
+          </div>
+          
+          <div className="grid md:grid-cols-3 gap-12 max-w-5xl mx-auto">
+            <div className="text-center">
+              <div className="w-20 h-20 bg-gradient-to-br from-blue-500 to-purple-500 rounded-full flex items-center justify-center text-white text-3xl font-bold mx-auto mb-6 shadow-lg">
+                1
+              </div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-3">Create Project</h3>
+              <p className="text-gray-600 text-lg">
+                Set up your testing project in seconds
+              </p>
+            </div>
+            
+            <div className="text-center">
+              <div className="w-20 h-20 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center text-white text-3xl font-bold mx-auto mb-6 shadow-lg">
+                2
+              </div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-3">Input Requirements</h3>
+              <p className="text-gray-600 text-lg">
+                Paste your requirements or describe the bug
+              </p>
+            </div>
+            
+            <div className="text-center">
+              <div className="w-20 h-20 bg-gradient-to-br from-pink-500 to-red-500 rounded-full flex items-center justify-center text-white text-3xl font-bold mx-auto mb-6 shadow-lg">
+                3
+              </div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-3">Generate with AI</h3>
+              <p className="text-gray-600 text-lg">
+                Get professional test cases instantly
+              </p>
+            </div>
+          </div>
         </div>
       </div>
 
       {/* CTA Section */}
-      <div className="container mx-auto px-4 py-16">
-        <div className="bg-primary-600 rounded-2xl p-12 text-center max-w-4xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-            Ready to supercharge your QA workflow?
-          </h2>
-          <p className="text-xl text-primary-100 mb-8">
-            Join teams already using QA Copilot to save time and improve quality.
-          </p>
-          <Button
-            size="lg"
-            variant="secondary"
-            onClick={() => navigate('/auth')}
-            className="text-lg px-8 py-4"
-          >
-            Get Started Now
-          </Button>
+      <div className="bg-gradient-to-br from-blue-600 via-purple-600 to-pink-500 py-20">
+        <div className="container mx-auto px-4">
+          <div className="text-center max-w-4xl mx-auto">
+            <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
+              Ready to supercharge your QA workflow?
+            </h2>
+            <p className="text-xl text-white/90 mb-10 leading-relaxed">
+              Join teams already using QA Copilot to save time and improve quality.
+              <br />
+              <strong>Start for free</strong> - no credit card required.
+            </p>
+            <Button
+              size="lg"
+              onClick={() => navigate('/auth')}
+              className="bg-white text-blue-600 hover:bg-gray-100 text-xl px-12 py-6 shadow-2xl transform hover:scale-105 transition-all"
+            >
+              Get Started Now →
+            </Button>
+          </div>
         </div>
       </div>
 
