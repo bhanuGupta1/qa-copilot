@@ -1,38 +1,105 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import { AppShell } from '@/components/layout/AppShell';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/Card';
+import { Button } from '@/components/ui/Button';
+import { Loading } from '@/components/ui/Loading';
+import { useDashboard } from '@/hooks/useDashboard';
+import { BarChart, Bar, PieChart, Pie, Cell, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
+import { FolderKanban, FileText, Bug, Plus } from 'lucide-react';
 
 export function DashboardPage() {
+  const navigate = useNavigate();
+  const { stats, loading, error } = useDashboard();
+
+  const SEVERITY_COLORS = {
+    Critical: '#dc2626',
+    High: '#ea580c',
+    Medium: '#ca8a04',
+    Low: '#16a34a',
+  };
+
+  if (loading) {
+    return (
+      <AppShell>
+        <Loading size="lg" className="py-12" />
+      </AppShell>
+    );
+  }
+
+  if (error) {
+    return (
+      <AppShell>
+        <Card>
+          <CardContent className="text-center py-12">
+            <p className="text-red-600 mb-4">Error: {error}</p>
+          </CardContent>
+        </Card>
+      </AppShell>
+    );
+  }
+
+  const bugSeverityData = stats
+    ? Object.entries(stats.bugsBySeverity).map(([name, value]) => ({
+        name,
+        value,
+      }))
+    : [];
+
+  const hasData = stats && stats.totalProjects > 0;
+
   return (
     <AppShell>
       <div className="space-y-6">
-        <h1 className="text-3xl font-bold text-gray-900">Dashboard</h1>
-        
+        <div className="flex items-center justify-between">
+          <h1 className="text-3xl font-bold text-gray-900">Dashboard</h1>
+          <Button onClick={() => navigate('/app/projects')}>
+            <Plus className="w-4 h-4 mr-2" />
+            New Project
+          </Button>
+        </div>
+
+        {/* Stats Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <Card>
             <CardHeader>
-              <CardTitle>Total Projects</CardTitle>
+              <div className="flex items-center justify-between">
+                <CardTitle>Total Projects</CardTitle>
+                <FolderKanban className="w-5 h-5 text-primary-600" />
+              </div>
             </CardHeader>
             <CardContent>
-              <p className="text-3xl font-bold text-primary-600">0</p>
+              <p className="text-3xl font-bold text-primary-600">
+                {stats?.totalProjects || 0}
+              </p>
             </CardContent>
           </Card>
-          
+
           <Card>
             <CardHeader>
-              <CardTitle>Test Cases</CardTitle>
+              <div className="flex items-center justify-between">
+                <CardTitle>Test Cases</CardTitle>
+                <FileText className="w-5 h-5 text-green-600" />
+              </div>
             </CardHeader>
             <CardContent>
-              <p className="text-3xl font-bold text-primary-600">0</p>
+              <p className="text-3xl font-bold text-green-600">
+                {stats?.totalTestCases || 0}
+              </p>
             </CardContent>
           </Card>
-          
+
           <Card>
             <CardHeader>
-              <CardTitle>Bug Reports</CardTitle>
+              <div className="flex items-center justify-between">
+                <CardTitle>Bug Reports</CardTitle>
+                <Bug className="w-5 h-5 text-red-600" />
+              </div>
             </CardHeader>
             <CardContent>
-              <p className="text-3xl font-bold text-primary-600">0</p>
+              <p className="text-3xl font-bold text-red-600">
+                {stats?.totalBugs || 0}
+              </p>
             </CardContent>
           </Card>
         </div>
