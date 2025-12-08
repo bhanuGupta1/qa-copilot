@@ -103,17 +103,82 @@ export function DashboardPage() {
             </CardContent>
           </Card>
         </div>
-        
-        <Card>
-          <CardHeader>
-            <CardTitle>Getting Started</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p className="text-gray-600">
-              Create your first project to start generating test cases and bug reports.
-            </p>
-          </CardContent>
-        </Card>
+
+        {hasData ? (
+          <>
+            {/* Charts */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              {/* Bug Severity Chart */}
+              {stats.totalBugs > 0 && (
+                <Card>
+                  <CardHeader>
+                    <CardTitle>Bugs by Severity</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <ResponsiveContainer width="100%" height={300}>
+                      <PieChart>
+                        <Pie
+                          data={bugSeverityData}
+                          cx="50%"
+                          cy="50%"
+                          labelLine={false}
+                          label={({ name, value }) => (value > 0 ? `${name}: ${value}` : '')}
+                          outerRadius={80}
+                          fill="#8884d8"
+                          dataKey="value"
+                        >
+                          {bugSeverityData.map((entry, index) => (
+                            <Cell
+                              key={`cell-${index}`}
+                              fill={SEVERITY_COLORS[entry.name as keyof typeof SEVERITY_COLORS]}
+                            />
+                          ))}
+                        </Pie>
+                        <Tooltip />
+                      </PieChart>
+                    </ResponsiveContainer>
+                  </CardContent>
+                </Card>
+              )}
+
+              {/* Test Cases by Project Chart */}
+              {stats.testCasesByProject.length > 0 && (
+                <Card>
+                  <CardHeader>
+                    <CardTitle>Test Cases by Project</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <ResponsiveContainer width="100%" height={300}>
+                      <BarChart data={stats.testCasesByProject}>
+                        <CartesianGrid strokeDasharray="3 3" />
+                        <XAxis dataKey="projectName" />
+                        <YAxis />
+                        <Tooltip />
+                        <Bar dataKey="count" fill="#0ea5e9" />
+                      </BarChart>
+                    </ResponsiveContainer>
+                  </CardContent>
+                </Card>
+              )}
+            </div>
+          </>
+        ) : (
+          <Card>
+            <CardHeader>
+              <CardTitle>Getting Started</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-gray-600 mb-4">
+                Welcome to QA Copilot! Create your first project to start generating test
+                cases and bug reports with AI.
+              </p>
+              <Button onClick={() => navigate('/app/projects')}>
+                <Plus className="w-4 h-4 mr-2" />
+                Create Your First Project
+              </Button>
+            </CardContent>
+          </Card>
+        )}
       </div>
     </AppShell>
   );
