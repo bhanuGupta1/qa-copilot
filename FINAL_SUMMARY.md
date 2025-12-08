@@ -90,3 +90,96 @@ npm run dev
 
 Open http://localhost:3000 and start testing!
 
+## 📖 Documentation Quick Links
+
+- **[README.md](./README.md)** - Project overview
+- **[SETUP_GUIDE.md](./SETUP_GUIDE.md)** - Complete setup walkthrough
+- **[docs/QUICK_SETUP.md](./docs/QUICK_SETUP.md)** - 5-minute quick start
+- **[docs/API_COMPARISON.md](./docs/API_COMPARISON.md)** - Why Gemini vs OpenAI
+- **[CHANGELOG.md](./CHANGELOG.md)** - Version history
+- **[CONTRIBUTING.md](./CONTRIBUTING.md)** - How to contribute
+
+## 🎨 Visual Highlights
+
+### Landing Page
+- Gradient background (blue → purple → pink)
+- "Powered by GPT-4" badge (now Gemini)
+- 3 feature cards with colored icons
+- "How It Works" section
+- Stats display (100% AI-Powered, 80% Time Saved)
+- Professional footer
+
+### Dashboard
+- Real-time stats cards
+- Bug severity pie chart
+- Test cases per project bar chart
+- Empty states with CTAs
+
+### Project Detail
+- Tabbed interface (Test Cases, Bugs, Automation)
+- AI generation forms
+- Expandable tables
+- Status badges
+- Copy to clipboard
+
+## 💡 Key Technical Decisions
+
+### Why Gemini Instead of OpenAI?
+- ✅ **FREE** - No billing, no credit card
+- ✅ **Generous limits** - 1M tokens/day
+- ✅ **Same quality** - Comparable to GPT-4
+- ✅ **Faster** - Especially Flash model
+- ✅ **Huge context** - 1M tokens vs 128K
+
+### Why Firebase?
+- ✅ **Fast setup** - No backend code needed
+- ✅ **Free tier** - 50K reads/day, 20K writes/day
+- ✅ **Real-time** - Live updates
+- ✅ **Authentication** - Built-in auth system
+- ✅ **Scalable** - Grows with your app
+
+### Why Tailwind CSS v4?
+- ✅ **Modern** - Latest version
+- ✅ **Fast** - Optimized build
+- ✅ **Flexible** - Easy customization
+- ✅ **Responsive** - Mobile-first
+
+## 🚀 Deployment Options
+
+### Vercel (Recommended)
+```bash
+# Install Vercel CLI
+npm i -g vercel
+
+# Deploy
+vercel
+
+# Add environment variables in Vercel dashboard
+```
+
+### Netlify
+```bash
+# Install Netlify CLI
+npm i -g netlify-cli
+
+# Deploy
+netlify deploy --prod
+```
+
+### Firebase Hosting
+```bash
+# Build
+npm run build
+
+# Deploy
+firebase deploy
+```
+
+## 🎓 What You Learned
+
+This project demonstrates:
+- ✅ Modern React 19 with TypeScript
+- ✅ Firebase integration (Auth + Firestore)
+- ✅ AI API integration (Gemini)
+- ✅ State management with custom hooks
+- ✅ Responsive UI with Tailwind CSS
