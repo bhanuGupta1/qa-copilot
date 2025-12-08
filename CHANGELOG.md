@@ -5,6 +5,48 @@ All notable changes to QA Copilot will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2024-12-08
+
+### Changed
+- **🎉 Switched from OpenAI to Google Gemini AI (FREE!)**
+  - Replaced OpenAI GPT-4 with Gemini 1.5 Pro & Flash
+  - No credit card required
+  - Generous free tier: 15 requests/min, 1M tokens/day
+  - Same quality, faster responses
+  - Huge context window (1M tokens vs 128K)
+
+### Added
+- **Comprehensive Setup Documentation**
+  - Complete setup guide with step-by-step instructions
+  - Quick setup guide (5 minutes)
+  - API comparison documentation (Gemini vs OpenAI)
+  - Troubleshooting section
+  - Firebase setup walkthrough
+  - Gemini API key instructions
+
+- **Enhanced Landing Page**
+  - Vibrant gradient background (blue → purple → pink)
+  - Glass-morphism navigation bar
+  - "Powered by GPT-4" badge (now Gemini)
+  - Stats section with key metrics
+  - "How It Works" section with 3 steps
+  - Improved CTA sections
+  - Dark footer with branding
+  - Hover effects and animations
+
+- **Developer Experience**
+  - Console logging for debugging
+  - Better error messages with API key hints
+  - Improved JSON parsing with markdown cleanup
+  - Fallback handling for missing API keys
+
+### Technical
+- Added `@google/generative-ai` package
+- Created `src/lib/gemini.ts` for Gemini configuration
+- Updated all AI service functions to use Gemini
+- Updated environment variable examples
+- Added comprehensive documentation in `docs/` folder
+
 ## [1.0.0] - 2024-12-08
 
 ### Added
@@ -73,7 +115,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Technical Stack
 - **Frontend**: React 19, TypeScript, Tailwind CSS v4
 - **Backend**: Firebase (Auth + Firestore)
-- **AI**: OpenAI GPT-4.1 & GPT-4o-mini
+- **AI**: Google Gemini 1.5 Pro & Flash (FREE tier)
 - **Build**: Vite
 - **Testing**: Vitest, fast-check
 - **Charts**: Recharts
@@ -113,4 +155,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Version History
 
+- **1.1.0** - Switched to FREE Google Gemini AI + Enhanced UI + Comprehensive docs
 - **1.0.0** - Initial MVP release with core features
