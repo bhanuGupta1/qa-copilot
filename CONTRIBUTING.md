@@ -151,3 +151,80 @@ qa-copilot/
 - Address any requested changes
 - Once approved, your PR will be merged
 
+## 🐛 Reporting Bugs
+
+### Before Submitting
+
+- Check if the bug has already been reported
+- Ensure you're using the latest version
+- Collect relevant information
+
+### Bug Report Template
+
+```markdown
+**Describe the bug**
+A clear description of what the bug is.
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Go to '...'
+2. Click on '...'
+3. See error
+
+**Expected behavior**
+What you expected to happen.
+
+**Screenshots**
+If applicable, add screenshots.
+
+**Environment:**
+- OS: [e.g., Windows 11]
+- Browser: [e.g., Chrome 120]
+- Version: [e.g., 1.0.0]
+
+**Additional context**
+Any other relevant information.
+```
+
+## 💡 Feature Requests
+
+We welcome feature requests! Please:
+
+1. Check if the feature has already been requested
+2. Provide a clear use case
+3. Explain the expected behavior
+4. Consider implementation complexity
+
+## 📜 Code of Conduct
+
+### Our Standards
+
+- Be respectful and inclusive
+- Welcome newcomers
+- Accept constructive criticism
+- Focus on what's best for the community
+- Show empathy towards others
+
+### Unacceptable Behavior
+
+- Harassment or discrimination
+- Trolling or insulting comments
+- Public or private harassment
+- Publishing others' private information
+- Other unethical or unprofessional conduct
+
+## 📞 Getting Help
+
+- **Documentation**: Check the README and docs
+- **Issues**: Search existing issues
+- **Discussions**: Use GitHub Discussions for questions
+- **Email**: Contact maintainers for sensitive issues
+
+## 🙏 Recognition
+
+Contributors will be:
+- Listed in CONTRIBUTORS.md
+- Mentioned in release notes
+- Credited in the project
+
+Thank you for contributing to QA Copilot! 🎉
