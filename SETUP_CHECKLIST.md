@@ -155,3 +155,82 @@ Use this checklist to ensure everything is configured correctly.
 - [ ] Test cases list visible with checkboxes
 - [ ] Selected one or more test cases
 - [ ] Clicked "Generate Playwright Script"
+- [ ] Loading state appeared
+- [ ] Script generated
+- [ ] Code displayed in code block
+- [ ] "Copy to Clipboard" button works
+- [ ] Can save script
+
+### Logout
+- [ ] Clicked user avatar in top bar
+- [ ] Clicked "Logout"
+- [ ] Successfully logged out
+- [ ] Redirected to landing page
+
+## 🔍 Browser Console Check
+
+Open browser DevTools (F12) and check console:
+- [ ] No red errors
+- [ ] See "🚀 QA Copilot is starting..."
+- [ ] See "✅ Root element found, mounting React app..."
+- [ ] See "✅ React app mounted successfully!"
+- [ ] See "📄 LandingPage is rendering" (on landing page)
+
+## 🐛 Common Issues
+
+### White Screen
+- [ ] Hard refresh (Ctrl+Shift+R)
+- [ ] Check browser console for errors
+- [ ] Verify .env.local has correct values
+- [ ] Restart dev server
+
+### "Gemini API key not configured"
+- [ ] Check VITE_GEMINI_API_KEY in .env.local
+- [ ] Key should start with "AIza"
+- [ ] No extra spaces or quotes
+- [ ] Restart dev server
+
+### "Firebase initialization failed"
+- [ ] Check all Firebase values in .env.local
+- [ ] Values should match Firebase console exactly
+- [ ] No extra spaces or quotes
+- [ ] Restart dev server
+
+### "Failed to generate test cases"
+- [ ] Check browser console for detailed error
+- [ ] Verify Gemini API key is valid
+- [ ] Check if rate limit exceeded (15/min)
+- [ ] Wait 1 minute and try again
+
+## ✅ Success Criteria
+
+You're all set when:
+- [ ] Landing page loads with vibrant gradient
+- [ ] Can sign up and log in
+- [ ] Can create projects
+- [ ] Can generate test cases with AI
+- [ ] Can generate bug reports with AI
+- [ ] Can generate automation scripts with AI
+- [ ] Dashboard shows real-time stats
+- [ ] No console errors
+
+## 🎉 Next Steps
+
+Once everything is working:
+- [ ] Read [FINAL_SUMMARY.md](./FINAL_SUMMARY.md) for overview
+- [ ] Explore all features
+- [ ] Customize for your needs
+- [ ] Deploy to production (Vercel/Netlify)
+- [ ] Add to portfolio
+- [ ] Share with team
+
+## 📚 Documentation
+
+- **Setup Issues**: [SETUP_GUIDE.md](./SETUP_GUIDE.md#-troubleshooting)
+- **Quick Start**: [docs/QUICK_SETUP.md](./docs/QUICK_SETUP.md)
+- **API Info**: [docs/API_COMPARISON.md](./docs/API_COMPARISON.md)
+- **Contributing**: [CONTRIBUTING.md](./CONTRIBUTING.md)
+
+---
+
+**Need help?** Check the troubleshooting section in SETUP_GUIDE.md!
