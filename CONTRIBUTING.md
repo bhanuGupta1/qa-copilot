@@ -75,3 +75,79 @@ Example: `feat: add screenshot analysis for bug reports`
 - Ensure all tests pass before submitting PR:
   ```bash
   npm test
+  ```
+
+- Check for TypeScript errors:
+  ```bash
+  npm run build
+  ```
+
+- Run linter:
+  ```bash
+  npm run lint
+  ```
+
+## 🔧 Project Structure
+
+```
+qa-copilot/
+├── src/
+│   ├── components/     # React components
+│   │   ├── ui/        # Reusable UI components
+│   │   ├── layout/    # Layout components
+│   │   └── ...        # Feature-specific components
+│   ├── contexts/      # React contexts
+│   ├── hooks/         # Custom React hooks
+│   ├── lib/           # Utilities and services
+│   ├── pages/         # Page components
+│   ├── styles/        # Global styles
+│   └── types/         # TypeScript type definitions
+├── public/            # Static assets
+└── ...
+```
+
+## 🎯 Areas for Contribution
+
+### High Priority
+
+- [ ] Backend API layer for security
+- [ ] Screenshot analysis (GPT-4 Vision)
+- [ ] Team collaboration features
+- [ ] Test execution tracking
+- [ ] Integration tests
+
+### Medium Priority
+
+- [ ] Jira integration
+- [ ] GitHub integration
+- [ ] Custom templates
+- [ ] Export functionality
+- [ ] Dark mode
+
+### Low Priority
+
+- [ ] Mobile app
+- [ ] Browser extension
+- [ ] CLI tool
+- [ ] API documentation generator
+
+## 📋 Pull Request Process
+
+1. **Create a feature branch** from `main`
+2. **Make your changes** following the guidelines above
+3. **Test thoroughly** - ensure all tests pass
+4. **Update documentation** if needed
+5. **Commit your changes** with clear commit messages
+6. **Push to your fork**
+7. **Create a Pull Request** with:
+   - Clear title and description
+   - Link to related issues
+   - Screenshots (if UI changes)
+   - Test results
+
+### PR Review Process
+
+- Maintainers will review your PR
+- Address any requested changes
+- Once approved, your PR will be merged
+
