@@ -170,3 +170,89 @@ export function BugsTab({ projectId }: BugsTabProps) {
         <CardHeader>
           <CardTitle>Bug Reports ({bugs.length})</CardTitle>
         </CardHeader>
+        <CardContent>
+          {loading ? (
+            <Loading size="md" className="py-8" />
+          ) : error ? (
+            <div className="text-center py-8">
+              <p className="text-red-600">{error}</p>
+            </div>
+          ) : bugs.length === 0 ? (
+            <div className="text-center py-8">
+              <p className="text-gray-600">No bug reports yet</p>
+              <p className="text-sm text-gray-500 mt-2">
+                Generate your first bug report using the form above
+              </p>
+            </div>
+          ) : (
+            <div className="overflow-x-auto">
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Title</TableHead>
+                    <TableHead>Severity</TableHead>
+                    <TableHead>Status</TableHead>
+                    <TableHead>Environment</TableHead>
+                    <TableHead>Created</TableHead>
+                    <TableHead>Actions</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {bugs.map((bug) => (
+                    <TableRow
+                      key={bug.id}
+                      onClick={() => navigate(`/app/projects/${projectId}/bugs/${bug.id}`)}
+                      className="cursor-pointer"
+                    >
+                      <TableCell className="font-medium">{bug.title}</TableCell>
+                      <TableCell>
+                        <span
+                          className={`px-2 py-1 rounded text-xs font-medium ${getSeverityColor(
+                            bug.severity
+                          )}`}
+                        >
+                          {bug.severity}
+                        </span>
+                      </TableCell>
+                      <TableCell>
+                        <span
+                          className={`px-2 py-1 rounded text-xs font-medium ${getStatusColor(
+                            bug.status
+                          )}`}
+                        >
+                          {bug.status}
+                        </span>
+                      </TableCell>
+                      <TableCell>{bug.environment}</TableCell>
+                      <TableCell>{formatDate(bug.createdAt)}</TableCell>
+                      <TableCell>
+                        <div className="flex space-x-2" onClick={(e) => e.stopPropagation()}>
+                          <button
+                            onClick={() =>
+                              navigate(`/app/projects/${projectId}/bugs/${bug.id}`)
+                            }
+                            className="text-primary-600 hover:text-primary-700"
+                            title="View Details"
+                          >
+                            <ExternalLink className="w-4 h-4" />
+                          </button>
+                          <button
+                            onClick={() => handleDelete(bug.id)}
+                            className="text-red-600 hover:text-red-700"
+                            title="Delete"
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </button>
+                        </div>
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </div>
+          )}
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
