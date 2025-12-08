@@ -98,3 +98,102 @@ export function BugDetailPage() {
         <div>
           <Button
             variant="ghost"
+            onClick={() => navigate(`/app/projects/${projectId}`)}
+            className="mb-4"
+          >
+            <ArrowLeft className="w-4 h-4 mr-2" />
+            Back to Project
+          </Button>
+          <div className="flex items-start justify-between">
+            <div>
+              <h1 className="text-3xl font-bold text-gray-900">{bug.title}</h1>
+              <div className="flex items-center gap-3 mt-2">
+                <span
+                  className={`px-3 py-1 rounded text-sm font-medium ${getSeverityColor(
+                    bug.severity
+                  )}`}
+                >
+                  {bug.severity}
+                </span>
+                <span className="text-gray-500">{bug.environment}</span>
+              </div>
+            </div>
+            <div className="w-48">
+              <Select
+                label="Status"
+                value={bug.status}
+                onChange={(e) => handleStatusChange(e.target.value as BugStatus)}
+                options={statusOptions}
+                disabled={updating}
+              />
+            </div>
+          </div>
+        </div>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Description</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p className="text-gray-700 whitespace-pre-wrap">{bug.description}</p>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Steps to Reproduce</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <ol className="list-decimal list-inside space-y-2">
+              {bug.stepsToReproduce.map((step, idx) => (
+                <li key={idx} className="text-gray-700">
+                  {step}
+                </li>
+              ))}
+            </ol>
+          </CardContent>
+        </Card>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <Card>
+            <CardHeader>
+              <CardTitle>Expected Result</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-gray-700">{bug.expectedResult}</p>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle>Actual Result</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-gray-700">{bug.actualResult}</p>
+            </CardContent>
+          </Card>
+        </div>
+
+        {bug.labels.length > 0 && (
+          <Card>
+            <CardHeader>
+              <CardTitle>Labels</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="flex flex-wrap gap-2">
+                {bug.labels.map((label, idx) => (
+                  <span
+                    key={idx}
+                    className="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm"
+                  >
+                    {label}
+                  </span>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+        )}
+      </div>
+    </AppShell>
+  );
+}
