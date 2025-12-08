@@ -84,3 +84,88 @@ const firebaseConfig = {
    VITE_FIREBASE_API_KEY=AIzaSyXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
    VITE_FIREBASE_AUTH_DOMAIN=qa-copilot-xxxxx.firebaseapp.com
    VITE_FIREBASE_PROJECT_ID=qa-copilot-xxxxx
+   VITE_FIREBASE_STORAGE_BUCKET=qa-copilot-xxxxx.appspot.com
+   VITE_FIREBASE_MESSAGING_SENDER_ID=123456789012
+   VITE_FIREBASE_APP_ID=1:123456789012:web:abcdef1234567890
+   ```
+
+---
+
+## 🤖 Part 2: Google Gemini AI Setup (FREE!)
+
+### Step 1: Get Your Gemini API Key
+
+1. Go to [Google AI Studio](https://aistudio.google.com/app/apikey)
+2. Sign in with your Google account
+3. Click **"Get API key"** or **"Create API key"**
+4. Click **"Create API key in new project"** (or select existing project)
+5. **Copy the API key** that appears (starts with `AIza...`)
+   - ⚠️ **Important**: Save this key somewhere safe! You won't be able to see it again.
+
+### Step 2: Add Gemini API Key to Your App
+
+1. Open your `.env.local` file
+2. Add your Gemini API key:
+   ```env
+   VITE_GEMINI_API_KEY=AIzaSyXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+   ```
+
+### Step 3: Understand Gemini Free Tier Limits
+
+✅ **Free tier includes:**
+- 15 requests per minute
+- 1 million tokens per day
+- 1,500 requests per day
+- No credit card required!
+
+This is **more than enough** for development and small-scale usage.
+
+---
+
+## 🚀 Part 3: Run Your App
+
+### Step 1: Install Dependencies
+
+```bash
+npm install
+```
+
+### Step 2: Start Development Server
+
+```bash
+npm run dev
+```
+
+The app will open at `http://localhost:3000` (or `http://localhost:3001` if 3000 is in use).
+
+### Step 3: Test the App
+
+1. **Landing Page**: You should see the colorful landing page
+2. **Sign Up**: Click "Start Free" → Create an account with email/password
+3. **Create Project**: After login, create your first project
+4. **Generate Test Cases**: 
+   - Go to your project
+   - Click "Test Cases" tab
+   - Enter some requirements (e.g., "Login page with email and password")
+   - Click "Generate Test Cases"
+   - Wait 5-10 seconds for AI to generate test cases
+
+---
+
+## 🔒 Security Best Practices
+
+### For Development
+
+Your current setup is fine for development. The `.env.local` file is already in `.gitignore`.
+
+### For Production
+
+1. **Move API calls to backend**: Don't expose Gemini API key in frontend
+2. **Update Firestore security rules**:
+   ```javascript
+   rules_version = '2';
+   service cloud.firestore {
+     match /databases/{database}/documents {
+       // Users can only read/write their own data
+       match /projects/{projectId} {
+         allow read, write: if request.auth != null && 
