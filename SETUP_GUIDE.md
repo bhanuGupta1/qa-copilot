@@ -169,3 +169,89 @@ Your current setup is fine for development. The `.env.local` file is already in 
        // Users can only read/write their own data
        match /projects/{projectId} {
          allow read, write: if request.auth != null && 
+                              request.auth.uid == resource.data.createdBy;
+         
+         match /{document=**} {
+           allow read, write: if request.auth != null && 
+                                get(/databases/$(database)/documents/projects/$(projectId)).data.createdBy == request.auth.uid;
+         }
+       }
+     }
+   }
+   ```
+
+3. **Enable Firebase App Check** to prevent abuse
+4. **Set up rate limiting** for API calls
+
+---
+
+## 🐛 Troubleshooting
+
+### "Firebase initialization failed"
+
+- Check that all Firebase config values are correct in `.env.local`
+- Make sure you copied the values exactly (no extra spaces)
+- Restart the dev server after changing `.env.local`
+
+### "Gemini API key not configured"
+
+- Make sure `VITE_GEMINI_API_KEY` is in `.env.local`
+- The key should start with `AIza`
+- Restart the dev server after adding the key
+
+### "Failed to generate test cases"
+
+- Check browser console for detailed error
+- Verify your Gemini API key is valid
+- Check if you've exceeded free tier limits (15 requests/minute)
+- Try again in a minute if you hit rate limits
+
+### "Permission denied" in Firestore
+
+- Make sure you started Firestore in "test mode"
+- Check that you're logged in to the app
+- Test mode expires after 30 days - update security rules
+
+### Changes to .env.local not working
+
+- **Restart the dev server** (Ctrl+C, then `npm run dev`)
+- Vite only reads environment variables on startup
+
+---
+
+## 📚 Additional Resources
+
+- [Firebase Documentation](https://firebase.google.com/docs)
+- [Gemini API Documentation](https://ai.google.dev/docs)
+- [Firestore Security Rules](https://firebase.google.com/docs/firestore/security/get-started)
+- [Firebase Authentication](https://firebase.google.com/docs/auth)
+
+---
+
+## ✅ Quick Checklist
+
+- [ ] Firebase project created
+- [ ] Authentication enabled (Email/Password + Google)
+- [ ] Firestore database created (test mode)
+- [ ] Web app registered in Firebase
+- [ ] Firebase config copied to `.env.local`
+- [ ] Gemini API key obtained
+- [ ] Gemini API key added to `.env.local`
+- [ ] Dependencies installed (`npm install`)
+- [ ] Dev server running (`npm run dev`)
+- [ ] Successfully created an account
+- [ ] Successfully generated test cases
+
+---
+
+## 🎉 You're All Set!
+
+If you've completed all the steps above, your QA Copilot app should be fully functional with:
+- ✅ User authentication (email + Google)
+- ✅ Project management
+- ✅ AI-powered test case generation
+- ✅ AI-powered bug report generation
+- ✅ AI-powered automation script generation
+- ✅ Real-time dashboard analytics
+
+Happy testing! 🚀

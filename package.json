@@ -27,6 +27,7 @@
   },
   "homepage": "https://github.com/bhanuGupta1/qa-copilot#readme",
   "dependencies": {
+    "@google/generative-ai": "^0.24.1",
     "@reduxjs/toolkit": "^2.11.0",
     "clsx": "^2.1.1",
     "firebase": "^12.6.0",
