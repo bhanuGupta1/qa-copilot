@@ -1,10 +1,11 @@
-import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/Button';
 import { FileText, Bug, Code } from 'lucide-react';
 
 export function LandingPage() {
   const navigate = useNavigate();
+  
+  console.log('📄 LandingPage is rendering');
 
   const features = [
     {
@@ -25,7 +26,7 @@ export function LandingPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-primary-50 to-white">
+    <div className="min-h-screen bg-gradient-to-b from-blue-50 to-white">
       {/* Hero Section */}
       <div className="container mx-auto px-4 py-16">
         <div className="text-center max-w-4xl mx-auto">
