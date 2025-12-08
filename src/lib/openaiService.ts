@@ -177,52 +177,61 @@ export async function generateAutomationScript(input: AutomationInput): Promise<
     );
 
     const userPrompt = `Generate Playwright tests for the following test cases:\n\n${testCasesJson}`;
-
-    const response = await openai.chat.completions.create({
-      model: MODELS.GPT_4_1,
-      messages: [
-        { role: 'system', content: SYSTEM_PROMPTS.AUTOMATION_SCRIPT_GENERATOR },
-        { role: 'user', content: userPrompt },
-      ],
-      temperature: 0.5,
-      max_tokens: 3000,
-    });
-
-    const content = response.choices[0]?.message?.content;
+    const prompt = `${SYSTEM_PROMPTS.AUTOMATION_SCRIPT_GENERATOR}\n\n${userPrompt}`;
+    
+    const result = await model.generateContent(prompt);
+    const response = await result.response;
+    const content = response.text();
+    
     if (!content) {
-      throw new Error('No response from OpenAI');
+      throw new Error('No response from Gemini');
     }
 
-    return content.trim();
+    // Clean up response (remove markdown code blocks)
+    let cleanContent = content.trim();
+    if (cleanContent.startsWith('```typescript') || cleanContent.startsWith('```ts')) {
+      cleanContent = cleanContent.replace(/```(typescript|ts)\n?/g, '').replace(/```\n?$/g, '');
+    } else if (cleanContent.startsWith('```')) {
+      cleanContent = cleanContent.replace(/```\n?/g, '');
+    }
+
+    return cleanContent.trim();
   } catch (error) {
     console.error('Error generating automation script:', error);
+    if (error instanceof Error) {
+      throw new Error(`Failed to generate automation script: ${error.message}`);
+    }
     throw new Error('Failed to generate automation script. Please try again.');
   }
 }
 
 /**
- * Summarize or rewrite text using GPT-4o-mini
+ * Summarize or rewrite text using Gemini Flash
  */
 export async function summarizeText(input: string): Promise<string> {
-  try {
-    const response = await openai.chat.completions.create({
-      model: MODELS.GPT_4O_MINI,
-      messages: [
-        { role: 'system', content: SYSTEM_PROMPTS.TEXT_SUMMARIZER },
-        { role: 'user', content: `Make this bug description shorter but clear: ${input}` },
-      ],
-      temperature: 0.5,
-      max_tokens: 500,
-    });
+  if (!isConfigured) {
+    throw new Error('Gemini API key not configured. Please add VITE_GEMINI_API_KEY to your .env.local file.');
+  }
 
-    const content = response.choices[0]?.message?.content;
+  try {
+    const model = genAI.getGenerativeModel({ model: MODELS.GEMINI_FLASH });
+    
+    const prompt = `${SYSTEM_PROMPTS.TEXT_SUMMARIZER}\n\nMake this bug description shorter but clear: ${input}`;
+    
+    const result = await model.generateContent(prompt);
+    const response = await result.response;
+    const content = response.text();
+    
     if (!content) {
-      throw new Error('No response from OpenAI');
+      throw new Error('No response from Gemini');
     }
 
     return content.trim();
   } catch (error) {
     console.error('Error summarizing text:', error);
+    if (error instanceof Error) {
+      throw new Error(`Failed to summarize text: ${error.message}`);
+    }
     throw new Error('Failed to summarize text. Please try again.');
   }
 }
